@@ -1,0 +1,45 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+ocr_env/
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+build/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime uploads and medical documents
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Editor and operating system
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
