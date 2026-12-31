@@ -39,12 +39,17 @@ def get_mongo_client() -> Any:
         return _client_instance
 
     try:
-        logger.info(f"Connecting to MongoDB at {settings.MONGODB_URL} (timeout 1.5s)...")
+        logger.info(
+    "Connecting to configured MongoDB database "
+    "(timeout 15s)..."
+)
         real_client = MongoClient(
-            settings.MONGODB_URL,
-            serverSelectionTimeoutMS=1500,
-            connectTimeoutMS=1500,
-        )
+    settings.MONGODB_URL,
+    serverSelectionTimeoutMS=15000,
+    connectTimeoutMS=15000,
+    socketTimeoutMS=20000,
+    retryWrites=True,
+)
         # Verify server connection
         real_client.admin.command("ping")
         logger.info("Successfully connected to live MongoDB daemon.")
